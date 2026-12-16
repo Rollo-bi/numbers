@@ -10,7 +10,7 @@ import {
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
-const API_BASE = window.NUMBERPORT_API_BASE || "https://backnum.onrender.com";
+const API_BASE = window.NUMBERPORT_API_BASE || "https://www.axorafx.site";
 const navItems = [
   ["Home", "../index.html", "home"], ["Browse numbers", "browse.html", "browse"],
   ["Temporary SMS", "temporary.html", "temporary"], ["Number rentals", "rentals.html", "rentals"],
