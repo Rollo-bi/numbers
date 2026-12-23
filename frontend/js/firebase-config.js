@@ -1,4 +1,4 @@
-// NumberPort Firebase Web App configuration.
+// Axora Limited Firebase Web App configuration.
 // Public Firebase web configuration; keep service-account credentials and
 // server API secrets out of this browser-side file.
 export const firebaseConfig = {

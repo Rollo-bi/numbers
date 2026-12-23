@@ -1,4 +1,4 @@
-# NumberPort frontend
+# Axora Limited frontend
 
 Plain HTML, CSS and vanilla JavaScript using Firebase Web SDK modules. No React, Vue, Angular or TypeScript.
 

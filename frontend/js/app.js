@@ -22,18 +22,25 @@ const prefix = inPages ? "" : "pages/";
 const nav = navItems.map(([label, url, key]) => `<a class="${current === key ? "active" : ""}" href="${inPages ? url : (key === "home" ? "index.html" : prefix + url)}">${label}</a>`).join("");
 const header = `
 <header class="site-header"><div class="container nav-wrap">
-<a class="brand" href="${inPages ? "../index.html" : "index.html"}"><span class="brand-mark">N</span><span>Number<span>Port</span></span></a>
+<a class="brand" href="${inPages ? "../index.html" : "index.html"}"><span class="brand-mark">A</span><span>Axora</span></a>
 <nav class="nav-links" id="mainNav">${nav}<a href="${inPages ? "contact.html" : "pages/contact.html"}">Contact</a></nav>
 <div class="nav-actions" id="navActions"><a class="btn btn-outline" href="${inPages ? "login.html" : "pages/login.html"}">Log in</a><a class="btn btn-primary" href="${inPages ? "register.html" : "pages/register.html"}">Create account</a></div>
 <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
 </div></header>`;
 const footer = `
 <footer class="footer"><div class="container"><div class="footer-grid">
-<div><a class="brand" href="${inPages ? "../index.html" : "index.html"}"><span class="brand-mark">N</span><span>Number<span>Port</span></span></a><p>Virtual numbers for account verification, business communication and global reach. Availability depends on supplier inventory.</p></div>
+<div><a class="brand" href="${inPages ? "../index.html" : "index.html"}"><span class="brand-mark">A</span><span>Axora</span></a><p>Virtual number services for eligible SMS workflows and business communication. Availability depends on supplier inventory.</p></div>
 <div><h4>Explore</h4><div class="footer-links"><a href="${inPages ? "browse.html" : "pages/browse.html"}">Browse numbers</a><a href="${inPages ? "temporary.html" : "pages/temporary.html"}">Temporary SMS</a><a href="${inPages ? "rentals.html" : "pages/rentals.html"}">Long-term rentals</a><a href="${inPages ? "pricing.html" : "pages/pricing.html"}">Pricing</a></div></div>
 <div><h4>Company</h4><div class="footer-links"><a href="${inPages ? "about.html" : "pages/about.html"}">About us</a><a href="${inPages ? "contact.html" : "pages/contact.html"}">Contact</a><a href="${inPages ? "faq.html" : "pages/faq.html"}">FAQs</a><a href="${inPages ? "how-it-works.html" : "pages/how-it-works.html"}">How it works</a></div></div>
+<div><h4>Contact</h4><div class="footer-links">
+<a href="mailto:admin@axorafx.site">admin@axorafx.site</a>
+<a href="mailto:rentmanade39@gmail.com">rentmanade39@gmail.com</a>
+<a href="tel:+12899025498">+1 289 902 5498</a>
+<a href="tel:+254740600967">+254 740 600 967</a>
+<a href="https://wa.me/254740600967" target="_blank" rel="noopener">WhatsApp support</a>
+</div></div>
 <div><h4>Legal</h4><div class="footer-links"><a href="${inPages ? "terms.html" : "pages/terms.html"}">Terms</a><a href="${inPages ? "privacy.html" : "pages/privacy.html"}">Privacy policy</a><a href="${inPages ? "support.html" : "pages/support.html"}">Support</a></div></div>
-</div><div class="footer-bottom"><span>© ${new Date().getFullYear()} NumberPort. All rights reserved.</span><span>Built for simple, responsible connectivity.</span></div></div></footer><div class="toast" id="toast" role="status"></div>`;
+</div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Axora Limited. All rights reserved.</span><span>Axora is owned and operated by Axora Limited.</span></div></div></footer><div class="toast" id="toast" role="status"></div>`;
 $("#siteHeader")?.insertAdjacentHTML("afterbegin", header);
 $("#siteFooter")?.insertAdjacentHTML("afterbegin", footer);
 $("#menuToggle")?.addEventListener("click", () => $("#mainNav")?.classList.toggle("open"));
@@ -80,7 +87,7 @@ registerForm?.addEventListener("submit", async e => {
     const credential = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(credential.user, { displayName: name });
     await apiRequest("/api/account/profile", { method: "POST", body: JSON.stringify({ fullName: name }) });
-    toast("Your NumberPort account is ready.");
+    toast("Your Axora Limited account is ready.");
     location.href = "dashboard.html";
   } catch (error) { toast(friendlyAuthError(error)); }
   finally { setBusy(registerForm, false); }

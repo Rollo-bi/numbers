@@ -1,11 +1,11 @@
-# NumberPort — integrated marketplace foundation
+# Axora Limited — integrated marketplace foundation
 
 This project uses plain HTML, CSS and vanilla JavaScript, Node.js/Express, Firebase Authentication + Realtime Database, Paystack and the 1001SMS reseller API.
 
 ## Project layout
 
 - `frontend/` — responsive customer website and admin interface.
-- `numberport-backend/` — Express API, Firebase Admin integration, Paystack payment verification/webhook, 1001SMS catalogue/orders, wallet ledger, support tickets and admin endpoints.
+- `Axora Limited-backend/` — Express API, Firebase Admin integration, Paystack payment verification/webhook, 1001SMS catalogue/orders, wallet ledger, support tickets and admin endpoints.
 
 ## 1. Configure Firebase
 
@@ -13,9 +13,9 @@ This project uses plain HTML, CSS and vanilla JavaScript, Node.js/Express, Fireb
 2. Enable Email/Password in Authentication.
 3. Create a Realtime Database.
 4. Copy the Web App values into `frontend/js/firebase-config.js`.
-5. In `numberport-backend/`, copy `.env.example` to `.env`.
+5. In `Axora Limited-backend/`, copy `.env.example` to `.env`.
 6. Add `FIREBASE_DATABASE_URL` and either `FIREBASE_SERVICE_ACCOUNT_JSON` (single-line service-account JSON) or `GOOGLE_APPLICATION_CREDENTIALS` (path to a service-account JSON file).
-7. Import `numberport-backend/database.rules.json` into Firebase Realtime Database Rules.
+7. Import `Axora Limited-backend/database.rules.json` into Firebase Realtime Database Rules.
 
 Never put Firebase Admin credentials in the frontend. Do not commit `.env` or service-account JSON.
 
@@ -27,7 +27,7 @@ Set in the backend `.env`:
 
 - `PAYSTACK_SECRET_KEY` — test key for testing, live key only after go-live approval.
 - `PAYSTACK_WEBHOOK_SECRET` — Paystack webhook signing secret (`whsec_...`) when available. The legacy `x-paystack-signature` check is also supported while the signing-secret mode is not active.
-- `USD_KES_RATE` — the USD-to-KES rate NumberPort chooses to apply to wallet deposits.
+- `USD_KES_RATE` — the USD-to-KES rate Axora Limited chooses to apply to wallet deposits.
 - `PAYSTACK_CURRENCY=KES`.
 - `CLIENT_BASE_URL` and `PAYSTACK_CALLBACK_URL` to the deployed frontend URL.
 
@@ -48,7 +48,7 @@ The purchase flow debits the customer's wallet, requests the number from 1001SMS
 
 ## 4. Make the first admin account
 
-Create/register your own customer account and copy its Firebase Authentication UID. From `numberport-backend/`, run:
+Create/register your own customer account and copy its Firebase Authentication UID. From `Axora Limited-backend/`, run:
 
 ```bash
 ADMIN_UID="YOUR_FIREBASE_UID" npm run set-admin
@@ -68,7 +68,7 @@ The command requires Firebase Admin credentials. Sign out and sign in again afte
 Backend terminal:
 
 ```bash
-cd numberport-backend
+cd Axora Limited-backend
 npm install
 npm run dev
 ```
